@@ -1,0 +1,53 @@
+# ──────────────────────────────────────────
+# GigSentinel — .gitignore
+# ──────────────────────────────────────────
+
+# ── Environment Variables (NEVER commit these) ──
+.env
+.env.local
+.env.development
+.env.production
+backend/.env
+frontend/.env
+ai_service/.env
+
+# ── Node.js ────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# ── Vite / Frontend Build ───────────────────────
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+
+# ── Python / AI Service ─────────────────────────
+ai_service/__pycache__/
+**/__pycache__/
+ai_service/*.pyc
+ai_service/*.pyo
+ai_service/.venv/
+ai_service/venv/
+ai_service/.pytest_cache/
+*.egg-info/
+.mypy_cache/
+
+# ── OS & Editor ─────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*.log
+
+# ── Misc ────────────────────────────────────────
+*.tgz
+*.zip
+.temp/
+tmp/
+dist/
+build/

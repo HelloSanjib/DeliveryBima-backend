@@ -1,0 +1,31 @@
+services:
+  # ── Backend API (Node.js on Render) ─────────────────────
+  - type: web
+    name: DeliveryBima-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000          # Render assigns 10000 internally
+      - key: MONGO_URI
+        sync: false           # Set manually in Render dashboard
+      - key: ALLOWED_ORIGINS
+        sync: false           # Set to your Vercel frontend URL, e.g. https://DeliveryBima.vercel.app
+      - key: AI_SERVICE_URL
+        sync: false           # Optional: set if AI service is deployed, e.g. https://DeliveryBima-ai.onrender.com
+
+  # ── AI Service (Python/FastAPI on Render) ────────────────
+  - type: web
+    name: DeliveryBima-ai
+    runtime: python
+    rootDir: ai_service
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PORT
+        value: 10000

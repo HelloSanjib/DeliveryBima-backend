@@ -1,0 +1,50 @@
+================================================================================
+DeliveryBima - HOW TO RUN THE PROJECT
+================================================================================
+
+The project consists of two main parts: the Backend and the Frontend.
+You will need two separate terminal windows open to run all of them simultaneously.
+
+--------------------------------------------------------------------------------
+STEP 1: CONFIGURE AND START THE NODE.JS BACKEND
+--------------------------------------------------------------------------------
+This handles the database, worker accounts, payouts, actuarial math, and live weather API fetching.
+
+1. Open a terminal window and navigate to the backend folder:
+   cd backend
+
+2. Install the Node.js dependencies:
+   npm install
+
+3. Set up your environment variables:
+   - Copy the .env.example file and save it as a new file named .env
+   - Open the new .env file in a text editor.
+   - Fill in your MongoDB Connection URI (MONGO_URI) with your actual database details.
+   - (Optional) If you have a Twilio account, enter the TWILIO_ credentials to enable real SMS sending. If you leave them blank, the server will simply log the SMS text to the console instead (perfect for demos).
+   - (Optional) OWM_API_KEY and AQI_API_TOKEN can be added for live weather triggers.
+
+4. Start the backend server (runs on port 5000):
+   npm run dev
+
+--------------------------------------------------------------------------------
+STEP 2: START THE REACT/VITE FRONTEND
+--------------------------------------------------------------------------------
+This serves the User Interface to the browser.
+
+1. Open a SECOND terminal window and navigate to the frontend folder:
+   cd frontend
+
+2. Install the frontend dependencies:
+   npm install
+
+3. Start the Vite development server:
+   npm run dev
+
+--------------------------------------------------------------------------------
+STEP 3: TEST THE PLATFORM
+--------------------------------------------------------------------------------
+1. Look at your second terminal (running the frontend). It will give you a local URL (usually http://localhost:5173). 
+2. Open that URL in your web browser.
+3. Click "Get Protected" in the top right to register a dummy worker account.
+4. You will be redirected to your Dashboard.
+5. From here, you can test purchasing a policy, clicking "Simulate Event" to trigger a weather emergency, and watching the instant payouts and UI updates happen in real-time!
